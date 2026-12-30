@@ -3,215 +3,324 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gourmet Burger | Craft Burger & Online Order Platform</title>
+  <title>Gourmet Burger | Craft Kitchen & Online Orders</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #0c0c10;
-      --bg-card: #15151c;
-      --bg-elevated: #1e1e28;
-      --text-main: #f7f7fa;
-      --text-muted: #a8a8b8;
-      --accent: #f59e0b;
-      --accent-soft: rgba(245, 158, 11, 0.14);
-      --border: rgba(255, 255, 255, 0.1);
+      --bg: #0b0a0f;
+      --bg-soft: #13121a;
+      --card: #191722;
+      --elevated: #232030;
+      --text: #faf7f2;
+      --muted: #b5aec2;
+      --gold: #f59e0b;
+      --copper: #ea580c;
+      --cream: #fde68a;
       --ok: #34d399;
-      --danger: #ef4444;
-      --radius: 18px;
+      --danger: #fb7185;
+      --border: rgba(253, 230, 138, 0.14);
+      --radius: 20px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', system-ui, sans-serif;
       background:
-        radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.11), transparent 36%),
-        radial-gradient(circle at 90% 18%, rgba(234, 88, 12, 0.09), transparent 38%),
-        var(--bg-dark);
-      color: var(--text-main);
+        radial-gradient(circle at 10% 6%, rgba(245, 158, 11, 0.16), transparent 36%),
+        radial-gradient(circle at 90% 14%, rgba(234, 88, 12, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.08), transparent 45%),
+        var(--bg);
+      color: var(--text);
       line-height: 1.6;
       overflow-x: hidden;
     }
-    h1, h2, h3, .brand-font { font-family: 'Playfair Display', Georgia, serif; }
+    h1, h2, h3, .serif { font-family: 'Playfair Display', Georgia, serif; }
+
+    /* Scroll progress bar */
+    .scroll-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 1400;
+      background: linear-gradient(90deg, var(--gold), var(--copper), var(--cream));
+      transition: width 0.1s linear;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.38); }
+      50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+    }
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
 
     .navbar {
       position: sticky; top: 0; z-index: 900;
-      backdrop-filter: blur(16px);
-      background: rgba(12, 12, 16, 0.88);
+      backdrop-filter: blur(18px);
+      background: rgba(11, 10, 15, 0.84);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1220px; margin: 0 auto; padding: 14px 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      max-width: 1260px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-main); }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
     .brand-badge {
-      width: 44px; height: 44px; border-radius: 14px;
-      background: linear-gradient(135deg, var(--accent), #ea580c);
-      display: grid; place-items: center; font-size: 1.35rem;
+      width: 46px; height: 46px; border-radius: 15px;
+      background: linear-gradient(135deg, var(--gold), var(--copper));
+      display: grid; place-items: center; font-size: 1.4rem;
+      animation: pulseGlow 2.8s infinite;
     }
-    .brand-title { font-size: 1.28rem; font-weight: 800; }
-    .brand-sub { display: block; font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .brand-title { font-size: 1.3rem; font-weight: 800; letter-spacing: 0.01em; }
+    .brand-sub { display: block; font-size: 0.69rem; color: var(--cream); opacity: 0.85; text-transform: uppercase; letter-spacing: 0.08em; }
 
-    .nav-links { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
-    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; font-weight: 600; }
-    .nav-links a:hover { color: var(--accent); }
+    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 600;
+      position: relative; padding-bottom: 3px; transition: color 0.2s;
+    }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--copper)); transition: width 0.25s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { width: 100%; }
 
     .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .api-pill {
-      font-size: 0.75rem; font-weight: 700; padding: 6px 11px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-muted);
+    .pill {
+      font-size: 0.75rem; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+      background: rgba(253, 230, 138, 0.08); color: var(--cream); border: 1px solid var(--border);
     }
-    .api-pill.online { color: var(--ok); border-color: rgba(52, 211, 153, 0.35); background: rgba(52, 211, 153, 0.12); }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 16px; border-radius: 12px; font-weight: 600; font-size: 0.88rem;
-      text-decoration: none; border: none; cursor: pointer; transition: all 0.2s ease;
+      padding: 10px 16px; border-radius: 13px; font-weight: 600; font-size: 0.88rem;
+      text-decoration: none; border: none; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
-    .btn-primary { background: linear-gradient(135deg, var(--accent), #ea580c); color: #111; font-weight: 700; }
-    .btn-secondary { background: var(--bg-elevated); color: var(--text-main); border: 1px solid var(--border); }
-    .btn-sm { padding: 8px 12px; font-size: 0.82rem; border-radius: 10px; }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--copper));
+      color: #120e0a; font-weight: 800;
+      box-shadow: 0 10px 24px rgba(234, 88, 12, 0.25);
+    }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-2px); }
+    .btn-secondary { background: var(--elevated); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: rgba(245, 158, 11, 0.5); transform: translateY(-1px); }
+    .btn-sm { padding: 8px 12px; font-size: 0.82rem; border-radius: 11px; }
 
     .cart-trigger {
       display: inline-flex; align-items: center; gap: 8px;
-      background: var(--accent); color: #111; border: none; padding: 10px 16px;
-      border-radius: 999px; font-weight: 800; font-size: 0.88rem; cursor: pointer;
+      background: linear-gradient(135deg, var(--cream), var(--gold)); color: #120e0a;
+      border: none; padding: 10px 16px; border-radius: 999px; font-weight: 800; font-size: 0.88rem; cursor: pointer;
+      transition: transform 0.2s ease;
     }
-    .cart-pill { background: #111; color: var(--accent); padding: 2px 8px; border-radius: 999px; font-size: 0.76rem; }
+    .cart-trigger:hover { transform: translateY(-2px); }
+    .cart-pill { background: #120e0a; color: var(--gold); padding: 2px 8px; border-radius: 999px; font-size: 0.76rem; }
 
-    .hero { padding: 52px 24px 40px; border-bottom: 1px solid var(--border); }
-    .hero-inner { max-width: 1220px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; }
-    .hero h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: 1.1; margin-bottom: 12px; }
-    .hero h1 span { color: var(--accent); }
-    .hero p { color: var(--text-muted); margin-bottom: 20px; }
-    .hero-gallery { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 12px; }
-    .hero-photo { border-radius: 18px; overflow: hidden; border: 1px solid var(--border); background: var(--bg-card); }
-    .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 230px; }
-    .hero-stack { display: grid; gap: 12px; }
-    .hero-stack .hero-photo img { min-height: 110px; }
+    /* Hero */
+    .hero { padding: 56px 24px 46px; border-bottom: 1px solid var(--border); }
+    .hero-inner { max-width: 1260px; margin: 0 auto; display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 30px; align-items: center; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--cream); background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.32);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .hero h1 { font-size: clamp(2.25rem, 4.4vw, 3.55rem); line-height: 1.08; margin-bottom: 14px; }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--cream), var(--gold), var(--copper));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--muted); margin-bottom: 22px; max-width: 58ch; }
+    .hero-stats { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 22px; }
+    .stat {
+      background: var(--card); border: 1px solid var(--border); border-radius: 15px;
+      padding: 12px 16px; min-width: 130px;
+    }
+    .stat strong { display: block; font-size: 1.25rem; color: var(--gold); }
+    .stat span { font-size: 0.78rem; color: var(--muted); }
 
-    .section { max-width: 1220px; margin: 0 auto; padding: 52px 24px; }
-    .section-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
-    .section-header h2 { font-size: clamp(1.65rem, 3vw, 2.25rem); }
-    .section-header p { color: var(--text-muted); }
+    .hero-gallery { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; animation: floatSlow 6s ease-in-out infinite; }
+    .photo-box {
+      border-radius: 22px; overflow: hidden; border: 1px solid var(--border);
+      background: var(--card); position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    .photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+    .photo-box:hover img { transform: scale(1.06); }
+    .hero-main-img { min-height: 290px; }
+    .hero-stack { display: grid; gap: 14px; }
+    .hero-stack .photo-box { min-height: 138px; }
+    .photo-caption {
+      position: absolute; left: 12px; bottom: 12px;
+      background: rgba(11, 10, 15, 0.78); backdrop-filter: blur(8px);
+      border: 1px solid var(--border); color: var(--cream);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+    }
+
+    /* Sections */
+    .section { max-width: 1260px; margin: 0 auto; padding: 58px 24px; }
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    .section-head h2 { font-size: clamp(1.7rem, 3.1vw, 2.35rem); }
+    .section-head p { color: var(--muted); }
+
+    .controls-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .search-input {
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      padding: 9px 14px; border-radius: 999px; font-size: 0.86rem; min-width: 210px; outline: none;
+    }
+    .search-input:focus { border-color: var(--gold); }
 
     .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
     .filter-btn {
-      background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+      background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease;
     }
-    .filter-btn.active, .filter-btn:hover { background: var(--accent); color: #111; border-color: var(--accent); }
+    .filter-btn.active, .filter-btn:hover {
+      background: linear-gradient(135deg, var(--gold), var(--copper));
+      color: #120e0a; border-color: transparent; transform: translateY(-1px);
+    }
 
-    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    /* Menu Grid */
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
     .menu-card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(35, 32, 48, 0.72), rgba(20, 18, 28, 0.96));
+      border: 1px solid var(--border); border-radius: var(--radius);
       overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+      animation: cardEnter 0.45s ease both;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
     }
-    .card-img-wrap { height: 200px; background: linear-gradient(135deg, #242432, #15151c); position: relative; overflow: hidden; }
-    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; position: relative; z-index: 2; }
-    .card-fallback {
-      position: absolute; inset: 0; display: grid; place-items: center;
-      font-size: 3rem; z-index: 1; background: radial-gradient(circle at center, rgba(245,158,11,0.18), transparent 70%);
+    .menu-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(245, 158, 11, 0.52);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45);
+    }
+    .img-wrap { height: 205px; position: relative; overflow: hidden; background: linear-gradient(135deg, #2a2438, #15121d); }
+    .fallback-emoji {
+      position: absolute; inset: 0; display: grid; place-items: center; font-size: 3.2rem; z-index: 1;
+      background: radial-gradient(circle at center, rgba(245,158,11,0.22), transparent 72%);
+    }
+    .img-wrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      position: relative; z-index: 2; transition: transform 0.45s ease, opacity 0.3s ease;
+    }
+    .menu-card:hover .img-wrap img { transform: scale(1.07); }
+    .badge-hot {
+      position: absolute; top: 12px; right: 12px; z-index: 3;
+      background: rgba(11, 10, 15, 0.8); border: 1px solid rgba(253, 230, 138, 0.35);
+      color: var(--cream); padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
     }
     .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .card-tag { font-size: 0.74rem; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; font-weight: 700; display: inline-block; margin-bottom: 8px; }
-    .menu-card p { color: var(--text-muted); font-size: 0.88rem; margin: 6px 0 14px; }
-    .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); }
-    .price-tag { font-size: 1.15rem; font-weight: 800; color: var(--accent); }
-    .card-actions { display: flex; gap: 8px; }
+    .card-cat { font-size: 0.73rem; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 0.05em; }
+    .menu-card h3 { font-size: 1.2rem; margin: 4px 0 6px; }
+    .menu-card p { color: var(--muted); font-size: 0.87rem; margin-bottom: 14px; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); gap: 8px; }
+    .price { font-size: 1.18rem; font-weight: 800; color: var(--cream); }
+    .actions { display: flex; gap: 7px; }
 
-    .customizer-box {
-      background: linear-gradient(145deg, rgba(28, 28, 38, 0.96), rgba(18, 18, 25, 0.98));
-      border: 1px solid rgba(245, 158, 11, 0.28); border-radius: 24px; padding: 28px;
+    /* Builder */
+    .builder {
+      background: linear-gradient(145deg, rgba(38, 30, 48, 0.92), rgba(18, 16, 26, 0.98));
+      border: 1px solid rgba(245, 158, 11, 0.32); border-radius: 26px; padding: 28px;
       display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
-    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
-    .field label { display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 14px; }
+    .field label { display: block; font-size: 0.81rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
     .field select, .field input {
       width: 100%; padding: 12px 14px; border-radius: 13px; border: 1px solid var(--border);
-      background: var(--bg-elevated); color: var(--text-main); font-size: 0.9rem;
+      background: var(--elevated); color: var(--text); font-size: 0.9rem; outline: none;
     }
-    .summary-panel {
-      background: var(--bg-elevated); border: 1px solid var(--border);
+    .field select:focus, .field input:focus { border-color: var(--gold); }
+    .summary {
+      background: rgba(16, 14, 24, 0.78); border: 1px solid var(--border);
       border-radius: 20px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
     }
-    .preview-banner {
-      display: flex; align-items: center; gap: 14px;
-      background: rgba(12, 12, 16, 0.55); border: 1px solid var(--border); border-radius: 14px; padding: 10px;
-    }
-    .preview-banner img { width: 74px; height: 62px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
-    .summary-item, .calc-line { display: flex; justify-content: space-between; padding: 6px 0; font-size: 0.88rem; }
-    .summary-total, .calc-line.total { font-weight: 800; font-size: 1.15rem; color: var(--accent); border-top: 1px solid var(--border); margin-top: 8px; padding-top: 12px; }
+    .preview { display: flex; align-items: center; gap: 14px; background: var(--elevated); border: 1px solid var(--border); border-radius: 15px; padding: 10px; }
+    .preview img { width: 78px; height: 64px; border-radius: 11px; object-fit: cover; }
+    .line, .calc { display: flex; justify-content: space-between; padding: 6px 0; font-size: 0.89rem; }
+    .total { font-weight: 800; font-size: 1.18rem; color: var(--gold); border-top: 1px solid var(--border); margin-top: 8px; padding-top: 12px; }
 
-    .orders-panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: 22px; padding: 24px; }
-    .orders-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    /* Online Orders */
+    .orders-box { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 24px; }
+    .orders-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
     .orders-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .order-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
-    .order-top { display: flex; justify-content: space-between; align-items: center; }
-    .status-badge { font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(52, 211, 153, 0.14); color: var(--ok); border: 1px solid rgba(52, 211, 153, 0.35); }
-
-    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 1050; display: none; }
-    .drawer-backdrop.open { display: block; }
-    .cart-drawer {
-      position: fixed; top: 0; right: -440px; width: 100%; max-width: 420px; height: 100vh;
-      background: var(--bg-card); border-left: 1px solid var(--border); z-index: 1100;
-      padding: 22px; display: flex; flex-direction: column; justify-content: space-between; transition: right 0.25s ease;
+    .order-card {
+      background: var(--elevated); border: 1px solid var(--border); border-radius: 17px; padding: 16px;
+      display: flex; flex-direction: column; gap: 8px; transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .cart-drawer.open { right: 0; }
-    .drawer-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-    .drawer-body { flex: 1; overflow-y: auto; padding: 14px 0; display: flex; flex-direction: column; gap: 10px; }
-    .cart-row { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
-    .cart-row-top { display: flex; justify-content: space-between; font-weight: 700; }
-    .cart-row-opts { font-size: 0.78rem; color: var(--text-muted); margin: 4px 0 8px; }
-    .qty-bar { display: flex; align-items: center; gap: 8px; }
-    .qty-btn { width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main); cursor: pointer; }
-    .remove-btn { margin-left: auto; background: none; border: none; color: var(--danger); font-size: 0.8rem; cursor: pointer; }
+    .order-card:hover { transform: translateY(-2px); border-color: rgba(245, 158, 11, 0.42); }
+    .order-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .status-select {
+      background: rgba(52, 211, 153, 0.14); color: var(--ok);
+      border: 1px solid rgba(52, 211, 153, 0.4); border-radius: 999px;
+      padding: 4px 10px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 1200; display: none; place-items: center; padding: 16px; }
-    .modal-backdrop.open { display: grid; }
-    .modal-card { width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 24px; }
-    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+    /* Drawer & Modal */
+    .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.68); z-index: 1050; display: none; }
+    .backdrop.open { display: block; }
+    .drawer {
+      position: fixed; top: 0; right: -440px; width: 100%; max-width: 420px; height: 100vh;
+      background: var(--bg-soft); border-left: 1px solid var(--border); z-index: 1100;
+      padding: 22px; display: flex; flex-direction: column; justify-content: space-between; transition: right 0.28s cubic-bezier(.22,1,.36,1);
+    }
+    .drawer.open { right: 0; }
+    .head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .body { flex: 1; overflow-y: auto; padding: 14px 0; display: flex; flex-direction: column; gap: 10px; }
+    .cart-item { background: var(--elevated); border: 1px solid var(--border); border-radius: 13px; padding: 12px; }
+    .qty-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .qty-btn { width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; }
+    .rm-btn { margin-left: auto; background: none; border: none; color: var(--danger); font-size: 0.8rem; cursor: pointer; }
+
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.74); z-index: 1200; display: none; place-items: center; padding: 16px; }
+    .modal.open { display: grid; }
+    .modal-card { width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 22px; padding: 24px; }
     .full { grid-column: 1 / -1; }
-    .promo-row { display: flex; gap: 8px; margin: 10px 0; }
+    .promo-row { display: flex; gap: 8px; margin: 12px 0 6px; }
 
     .toast {
-      position: fixed; bottom: 20px; left: 20px; z-index: 1300;
-      background: var(--bg-elevated); border: 1px solid var(--accent); color: var(--text-main);
-      padding: 12px 16px; border-radius: 12px; font-size: 0.88rem; opacity: 0; transition: opacity 0.2s; pointer-events: none;
+      position: fixed; bottom: 22px; left: 22px; z-index: 1300;
+      background: var(--elevated); border: 1px solid var(--gold); color: var(--text);
+      padding: 12px 18px; border-radius: 14px; font-size: 0.88rem; font-weight: 600;
+      opacity: 0; transform: translateY(10px); transition: all 0.24s ease; pointer-events: none;
     }
-    .toast.show { opacity: 1; }
+    .toast.show { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 980px) {
-      .hero-inner, .customizer-box, .menu-grid, .orders-grid, .hero-gallery { grid-template-columns: 1fr; }
-      .modal-grid, .options-grid { grid-template-columns: 1fr; }
+    @media (max-width: 1000px) {
+      .hero-inner, .builder, .menu-grid, .orders-grid, .hero-gallery { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
   </style>
 </head>
 <body>
+  <div id="scrollBar" class="scroll-bar"></div>
+
   <header class="navbar">
     <div class="nav-inner">
       <a href="#" class="brand">
         <span class="brand-badge">🍔</span>
         <div>
-          <span class="brand-title brand-font">Gourmet Burger</span>
-          <span class="brand-sub">Craft Kitchen & Online Orders</span>
+          <span class="brand-title serif">Gourmet Burger</span>
+          <span class="brand-sub">Velvet Grill & Online Orders</span>
         </div>
       </a>
       <nav class="nav-links">
         <a href="#menu">Menu</a>
-        <a href="#customizer">Builder</a>
+        <a href="#builder">Builder</a>
         <a href="#online-orders">Online Orders</a>
       </nav>
       <div class="nav-actions">
-        <span id="apiStatusBadge" class="api-pill">API: Local Mode</span>
-        <a href="#online-orders" class="btn btn-secondary btn-sm">My Orders (<span id="ordersCountBadge">1</span>)</a>
+        <span class="pill">18 Craft Items</span>
+        <a href="#online-orders" class="btn btn-secondary btn-sm">My Orders (<span id="ordersCount">0</span>)</a>
         <button id="openCartBtn" class="cart-trigger" type="button">
           <span>Cart</span>
-          <span id="cartCountBadge" class="cart-pill">0</span>
-          <span id="navTotalText">$0.00</span>
+          <span id="cartCount" class="cart-pill">0</span>
+          <span id="navTotal">$0.00</span>
         </button>
       </div>
     </div>
@@ -220,25 +329,37 @@
   <section class="hero">
     <div class="hero-inner">
       <div>
-        <span class="card-tag">Freshly Smashed to Order</span>
-        <h1>Gourmet Burgers, <span>Built Your Way</span></h1>
-        <p>Explore Beef, Chicken, Specialty, and Sides & Drinks. Customize every layer with live pricing, apply promo codes, and track all your online orders.</p>
+        <span class="tag">🔥 Hand-Smashed • Live Customizer • Online Tracking</span>
+        <h1>Bold Flavors, <span>Golden Craft</span></h1>
+        <p>Browse 18 burgers, loaded sides, and shakes. Customize every layer in real time, apply promo codes, and manage your online orders effortlessly.</p>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <a href="#menu" class="btn btn-primary">Explore Menu</a>
-          <a href="#customizer" class="btn btn-secondary">Customize Burger</a>
-          <a href="#online-orders" class="btn btn-secondary">Track Online Orders</a>
+          <a href="#menu" class="btn btn-primary">Explore Full Menu</a>
+          <a href="#builder" class="btn btn-secondary">Build Your Burger</a>
+          <a href="#online-orders" class="btn btn-secondary">Online Orders</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>18</strong><span>Menu Items</span></div>
+          <div class="stat"><strong>4</strong><span>Burger Layers</span></div>
+          <div class="stat"><strong>15%</strong><span>Max Promo</span></div>
         </div>
       </div>
+
       <div class="hero-gallery">
-        <div class="hero-photo">
-          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80" alt="Signature Smash Burger">
+        <div class="photo-box hero-main-img">
+          <div class="fallback-emoji">🍔</div>
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=80" alt="Signature Burger" onload="this.style.opacity=1" onerror="this.remove()" style="opacity:0">
+          <span class="photo-caption">Signature Smash</span>
         </div>
         <div class="hero-stack">
-          <div class="hero-photo">
-            <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=700&q=80" alt="Double Burger">
+          <div class="photo-box">
+            <div class="fallback-emoji">🍟</div>
+            <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80" alt="Golden Fries" onload="this.style.opacity=1" onerror="this.remove()" style="opacity:0">
+            <span class="photo-caption">Truffle Fries</span>
           </div>
-          <div class="hero-photo">
-            <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=700&q=80" alt="Crispy Chicken Burger">
+          <div class="photo-box">
+            <div class="fallback-emoji">🥤</div>
+            <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=80" alt="Velvet Shakes" onload="this.style.opacity=1" onerror="this.remove()" style="opacity:0">
+            <span class="photo-caption">Craft Shakes</span>
           </div>
         </div>
       </div>
@@ -247,42 +368,43 @@
 
   <main>
     <section id="menu" class="section">
-      <div class="section-header">
+      <div class="section-head">
         <div>
-          <h2>Menu</h2>
-          <p>Full craft lineup with real-time cart & customization support.</p>
+          <h2>Signature Menu</h2>
+          <p>Filter by category or search any burger, side, or drink.</p>
         </div>
-        <div class="filter-bar" id="filterBar">
-          <button class="filter-btn active" data-filter="All" type="button">All</button>
-          <button class="filter-btn" data-filter="Beef" type="button">Beef</button>
-          <button class="filter-btn" data-filter="Chicken" type="button">Chicken</button>
-          <button class="filter-btn" data-filter="Specialty" type="button">Specialty</button>
-          <button class="filter-btn" data-filter="Sides & Drinks" type="button">Sides & Drinks</button>
+        <div class="controls-row">
+          <input id="searchInput" class="search-input" type="search" placeholder="Search burgers, fries, shake..." />
+          <div class="filter-bar" id="filterBar">
+            <button class="filter-btn active" data-filter="All" type="button">All</button>
+            <button class="filter-btn" data-filter="Beef" type="button">Beef</button>
+            <button class="filter-btn" data-filter="Chicken" type="button">Chicken</button>
+            <button class="filter-btn" data-filter="Specialty" type="button">Specialty</button>
+            <button class="filter-btn" data-filter="Sides & Drinks" type="button">Sides & Drinks</button>
+          </div>
         </div>
       </div>
       <div id="menuGrid" class="menu-grid"></div>
     </section>
 
-    <section id="customizer" class="section">
-      <div class="section-header">
+    <section id="builder" class="section">
+      <div class="section-head">
         <div>
           <h2>Custom Burger Builder</h2>
-          <p>Select your base, bun, patty, cheese, and sauce with live total calculation.</p>
+          <p>Live preview and instant price calculation.</p>
         </div>
       </div>
-      <div class="customizer-box">
+      <div class="builder">
         <div>
-          <h3 id="customBaseTitle">Base: Classic Smash ($8.50)</h3>
-          <div class="options-grid">
-            <div class="field">
-              <label for="baseSelect">Base Burger</label>
-              <select id="baseSelect"></select>
-            </div>
+          <h3 id="builderHeading">Base: Classic Smash ($8.50)</h3>
+          <div class="grid-2">
+            <div class="field"><label for="baseSelect">Base Burger</label><select id="baseSelect"></select></div>
             <div class="field">
               <label for="bunSelect">Bun</label>
               <select id="bunSelect">
                 <option value="Brioche Bun" data-price="0.00">Brioche Bun (+$0.00)</option>
                 <option value="Sesame Potato Bun" data-price="0.50">Sesame Potato Bun (+$0.50)</option>
+                <option value="Pretzel Bun" data-price="1.00">Pretzel Bun (+$1.00)</option>
                 <option value="Gluten-Free Bun" data-price="1.50">Gluten-Free Bun (+$1.50)</option>
               </select>
             </div>
@@ -292,6 +414,7 @@
                 <option value="Single Smash Patty" data-price="0.00">Single Smash Patty (+$0.00)</option>
                 <option value="Double Smash Patty" data-price="3.25">Double Smash Patty (+$3.25)</option>
                 <option value="Crispy Chicken Fillet" data-price="0.50">Crispy Chicken Fillet (+$0.50)</option>
+                <option value="Wagyu Patty" data-price="4.50">Wagyu Patty (+$4.50)</option>
               </select>
             </div>
             <div class="field">
@@ -300,126 +423,128 @@
                 <option value="Aged Cheddar" data-price="0.00">Aged Cheddar (+$0.00)</option>
                 <option value="Swiss Gruyère" data-price="0.85">Swiss Gruyère (+$0.85)</option>
                 <option value="Double Cheddar" data-price="1.25">Double Cheddar (+$1.25)</option>
+                <option value="Smoked Gouda" data-price="1.10">Smoked Gouda (+$1.10)</option>
                 <option value="No Cheese" data-price="0.00">No Cheese (+$0.00)</option>
               </select>
             </div>
             <div class="field full">
-              <label for="sauceSelect">Signature Sauce</label>
+              <label for="sauceSelect">Sauce</label>
               <select id="sauceSelect">
                 <option value="House Sauce" data-price="0.00">House Sauce (+$0.00)</option>
                 <option value="Black Truffle Mayo" data-price="1.20">Black Truffle Mayo (+$1.20)</option>
                 <option value="Smoky Chipotle BBQ" data-price="0.60">Smoky Chipotle BBQ (+$0.60)</option>
+                <option value="Garlic Herb Aioli" data-price="0.75">Garlic Herb Aioli (+$0.75)</option>
               </select>
             </div>
           </div>
         </div>
-        <div class="summary-panel">
+
+        <div class="summary">
           <div>
-            <div class="preview-banner">
-              <img id="customPreviewImg" src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=400&q=80" alt="Custom Preview">
+            <div class="preview">
+              <img id="builderImg" src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=400&q=80" alt="Preview">
               <div>
-                <div style="font-size:0.75rem; color:var(--accent); font-weight:700;">LIVE BUILD PREVIEW</div>
-                <strong id="previewTitle">Classic Smash</strong>
+                <div style="font-size:0.72rem; color:var(--gold); font-weight:800;">LIVE PREVIEW</div>
+                <strong id="builderTitle">Classic Smash</strong>
               </div>
             </div>
             <div style="margin-top:12px;">
-              <div class="summary-item"><span>Base</span><strong id="sumBurger">Classic Smash</strong></div>
-              <div class="summary-item"><span>Bun</span><span id="sumBun">Brioche Bun</span></div>
-              <div class="summary-item"><span>Patty</span><span id="sumPatty">Single Smash Patty</span></div>
-              <div class="summary-item"><span>Cheese</span><span id="sumCheese">Aged Cheddar</span></div>
-              <div class="summary-item"><span>Sauce</span><span id="sumSauce">House Sauce</span></div>
+              <div class="line"><span>Base</span><strong id="sumBase">Classic Smash</strong></div>
+              <div class="line"><span>Bun</span><span id="sumBun">Brioche Bun</span></div>
+              <div class="line"><span>Patty</span><span id="sumPatty">Single Smash Patty</span></div>
+              <div class="line"><span>Cheese</span><span id="sumCheese">Aged Cheddar</span></div>
+              <div class="line"><span>Sauce</span><span id="sumSauce">House Sauce</span></div>
             </div>
           </div>
           <div>
-            <div class="summary-total"><span>Item Total</span><span id="customTotalPrice">$8.50</span></div>
-            <button id="addCustomizedBtn" class="btn btn-primary" style="width:100%; margin-top:8px;" type="button">Add Custom Burger to Cart</button>
+            <div class="total"><span>Item Total</span><span id="builderPrice">$8.50</span></div>
+            <button id="addCustomBtn" class="btn btn-primary" style="width:100%; margin-top:8px;" type="button">Add Custom Burger</button>
           </div>
         </div>
       </div>
     </section>
 
     <section id="online-orders" class="section">
-      <div class="section-header">
+      <div class="section-head">
         <div>
           <h2>Online Orders</h2>
-          <p>All placed & demo online orders with live status and promo breakdown.</p>
+          <p>Create online orders, apply promo codes, and switch live kitchen status.</p>
         </div>
-        <div class="filter-bar">
-          <button id="quickDemoOrderBtn" class="btn btn-secondary btn-sm" type="button">+ Create Demo Order</button>
-          <button id="openCheckoutFromSectionBtn" class="btn btn-primary btn-sm" type="button">New Online Order</button>
+        <div class="controls-row">
+          <button id="demoOrderBtn" class="btn btn-secondary btn-sm" type="button">+ Demo Order</button>
+          <button id="newOrderBtn" class="btn btn-primary btn-sm" type="button">Place Online Order</button>
         </div>
       </div>
-      <div class="orders-panel">
-        <div class="orders-toolbar">
+      <div class="orders-box">
+        <div class="orders-top">
           <div class="filter-bar" id="orderFilterBar">
-            <button class="filter-btn active" data-order-filter="All" type="button">All Orders</button>
-            <button class="filter-btn" data-order-filter="delivery" type="button">Delivery</button>
-            <button class="filter-btn" data-order-filter="pickup" type="button">Pickup</button>
+            <button class="filter-btn active" data-type="All" type="button">All</button>
+            <button class="filter-btn" data-type="delivery" type="button">Delivery</button>
+            <button class="filter-btn" data-type="pickup" type="button">Pickup</button>
           </div>
-          <span style="font-size:0.84rem; color:var(--text-muted);">Promo codes: <strong>STUDENT10</strong> (10%) • <strong>BURGER15</strong> (15%)</span>
+          <span class="pill">Codes: STUDENT10 (10%) • BURGER15 (15%)</span>
         </div>
         <div id="ordersGrid" class="orders-grid"></div>
       </div>
     </section>
   </main>
 
-  <div id="drawerBackdrop" class="drawer-backdrop"></div>
-  <aside id="cartDrawer" class="cart-drawer">
+  <div id="backdrop" class="backdrop"></div>
+  <aside id="cartDrawer" class="drawer">
     <div>
-      <div class="drawer-head">
+      <div class="head">
         <h3>Your Order Cart</h3>
         <button id="closeCartBtn" class="btn btn-secondary btn-sm" type="button">✕</button>
       </div>
-      <div id="cartItemsContainer" class="drawer-body"></div>
+      <div id="cartBody" class="body"></div>
     </div>
     <div>
-      <div class="calc-line"><span>Items Subtotal</span><span id="cartSubtotal">$0.00</span></div>
-      <div class="calc-line"><span>Estimated Tax (8%)</span><span id="cartTax">$0.00</span></div>
-      <div class="calc-line total"><span>Cart Total</span><span id="cartGrandTotal">$0.00</span></div>
-      <button id="openCheckoutBtn" class="btn btn-primary" style="width:100%; margin-top:8px;" type="button">Proceed to Online Order</button>
+      <div class="calc"><span>Subtotal</span><span id="cartSub">$0.00</span></div>
+      <div class="calc"><span>Tax (8%)</span><span id="cartTax">$0.00</span></div>
+      <div class="calc total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+      <button id="goCheckoutBtn" class="btn btn-primary" style="width:100%; margin-top:8px;" type="button">Checkout Online Order</button>
     </div>
   </aside>
 
-  <div id="checkoutModal" class="modal-backdrop">
+  <div id="checkoutModal" class="modal">
     <div class="modal-card">
-      <div class="drawer-head">
+      <div class="head">
         <h3>Online Order Checkout</h3>
-        <button id="closeCheckoutBtn" class="btn btn-secondary btn-sm" type="button">✕</button>
+        <button id="closeModalBtn" class="btn btn-secondary btn-sm" type="button">✕</button>
       </div>
-      <form id="checkoutForm">
-        <div class="modal-grid">
-          <div class="field"><label for="custName">Full Name *</label><input id="custName" required placeholder="Mohamed Khaled" /></div>
-          <div class="field"><label for="custPhone">Phone Number *</label><input id="custPhone" required placeholder="+90 555 000 0000" /></div>
+      <form id="checkoutForm" style="margin-top:14px;">
+        <div class="grid-2">
+          <div class="field"><label for="cName">Full Name *</label><input id="cName" required placeholder="Mohamed Khaled" /></div>
+          <div class="field"><label for="cPhone">Phone *</label><input id="cPhone" required placeholder="+90 555 000 0000" /></div>
           <div class="field">
-            <label for="orderType">Order Type</label>
-            <select id="orderType">
+            <label for="oType">Order Type</label>
+            <select id="oType">
               <option value="delivery">Delivery (+$2.50)</option>
-              <option value="pickup">Branch Pickup ($0.00)</option>
+              <option value="pickup">Pickup ($0.00)</option>
             </select>
           </div>
           <div class="field">
-            <label for="paymentMethod">Payment Method</label>
-            <select id="paymentMethod">
-              <option value="Cash on Delivery">Cash on Delivery</option>
+            <label for="payMethod">Payment</label>
+            <select id="payMethod">
               <option value="Card (Demo)">Card (Demo)</option>
+              <option value="Cash on Delivery">Cash on Delivery</option>
             </select>
           </div>
-          <div class="field full" id="addressField"><label for="custAddress">Delivery Address *</label><input id="custAddress" required placeholder="Street, Building, Floor, Apartment" /></div>
-          <div class="field full"><label for="custNotes">Notes (Optional)</label><input id="custNotes" placeholder="Extra napkins, no onions..." /></div>
+          <div class="field full" id="addrField"><label for="cAddr">Delivery Address *</label><input id="cAddr" required placeholder="Bahçelievler, Istanbul" /></div>
         </div>
         <div class="promo-row">
-          <input id="promoInput" style="flex:1; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:var(--bg-elevated); color:var(--text-main);" placeholder="Promo code (STUDENT10 / BURGER15)" />
+          <input id="promoCode" class="search-input" style="border-radius:12px; flex:1;" placeholder="Promo code (STUDENT10 / BURGER15)" />
           <button id="applyPromoBtn" class="btn btn-secondary btn-sm" type="button">Apply</button>
         </div>
-        <p id="promoMsg" style="font-size:0.82rem; color:var(--accent); margin-bottom:10px;"></p>
-        <div style="background:var(--bg-elevated); padding:14px; border-radius:12px; margin-bottom:14px;">
-          <div class="calc-line"><span>Subtotal</span><span id="chkSubtotal">$0.00</span></div>
-          <div class="calc-line"><span>Discount</span><span id="chkDiscount">-$0.00</span></div>
-          <div class="calc-line"><span>Tax (8%)</span><span id="chkTax">$0.00</span></div>
-          <div class="calc-line"><span>Delivery Fee</span><span id="chkDelivery">$2.50</span></div>
-          <div class="calc-line total"><span>Final Total</span><span id="chkFinalTotal">$0.00</span></div>
+        <p id="promoMsg" style="font-size:0.82rem; color:var(--gold); margin-bottom:10px;"></p>
+        <div style="background:var(--elevated); padding:14px; border-radius:14px; margin-bottom:14px;">
+          <div class="calc"><span>Subtotal</span><span id="mSub">$0.00</span></div>
+          <div class="calc"><span>Discount</span><span id="mDisc">-$0.00</span></div>
+          <div class="calc"><span>Tax (8%)</span><span id="mTax">$0.00</span></div>
+          <div class="calc"><span>Delivery</span><span id="mDel">$2.50</span></div>
+          <div class="calc total"><span>Final Total</span><span id="mFinal">$0.00</span></div>
         </div>
-        <button class="btn btn-primary" style="width:100%;" type="submit">Confirm & Submit Online Order</button>
+        <button class="btn btn-primary" style="width:100%;" type="submit">Confirm Online Order</button>
       </form>
     </div>
   </div>
@@ -427,325 +552,338 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const API_BASE_URL = "http://localhost:4000/api";
-    const TAX_RATE = 0.08;
-    const PROMO_MAP = { STUDENT10: 0.10, BURGER15: 0.15 };
+    const TAX = 0.08;
+    const PROMOS = { STUDENT10: 0.10, BURGER15: 0.15 };
+    const STATUSES = ["Confirmed", "Preparing", "Out for Delivery", "Delivered"];
 
-    const MENU_ITEMS = [
-      { id: 1, name: "Classic Smash", category: "Beef", price: 8.5, icon: "🍔", customizable: true, desc: "Crisp-edged seared beef patty with house sauce and pickles.", img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80" },
-      { id: 2, name: "Truffle Burger", category: "Specialty", price: 11.5, icon: "🍄", customizable: true, desc: "Sautéed mushrooms, melted Swiss, and black truffle mayo.", img: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=800&q=80" },
-      { id: 3, name: "Crispy Chicken", category: "Chicken", price: 9.75, icon: "🍗", customizable: true, desc: "Golden buttermilk fried chicken breast with slaw and pickles.", img: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80" },
-      { id: 4, name: "Double BBQ Smash", category: "Beef", price: 12.25, icon: "🔥", customizable: true, desc: "Two seared beef patties layered with smoky chipotle BBQ sauce.", img: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80" },
-      { id: 5, name: "Smoky Chipotle Crunch", category: "Chicken", price: 10.5, icon: "🌶️", customizable: true, desc: "Crunchy chicken fillet with zesty chipotle sauce and cheddar.", img: "https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=800&q=80" },
-      { id: 6, name: "Wagyu Melt", category: "Specialty", price: 14.0, icon: "🥩", customizable: true, desc: "Caramelized onions, aged cheddar, and roasted garlic aioli.", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" },
-      { id: 7, name: "Truffle Fries", category: "Sides & Drinks", price: 4.9, icon: "🍟", customizable: false, desc: "Crispy skin-on fries tossed with parmesan and herb oil.", img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80" },
-      { id: 8, name: "Classic Milkshake", category: "Sides & Drinks", price: 5.5, icon: "🥤", customizable: false, desc: "Thick hand-spun vanilla bean or chocolate shake.", img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=80" },
-      { id: 9, name: "Spicy Loaded Bites", category: "Sides & Drinks", price: 6.25, icon: "🍗", customizable: false, desc: "Crispy chicken bites glazed with honey chipotle.", img: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=80" }
+    const MENU = [
+      { id: 1, name: "Classic Smash", cat: "Beef", price: 8.5, badge: "Bestseller", icon: "🍔", custom: true, desc: "Crisp seared beef patty, house sauce, pickles, brioche.", img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80" },
+      { id: 2, name: "Double BBQ Smash", cat: "Beef", price: 12.25, badge: "Chef Pick", icon: "🔥", custom: true, desc: "Two smash patties, smoky chipotle BBQ, aged cheddar.", img: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80" },
+      { id: 3, name: "Oklahoma Onion Smash", cat: "Beef", price: 10.75, badge: "Crispy", icon: "🧅", custom: true, desc: "Paper-thin griddled onions pressed into juicy beef.", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" },
+      { id: 4, name: "Jalapeño Inferno", cat: "Beef", price: 11.25, badge: "Spicy", icon: "🌶️", custom: true, desc: "Charred jalapeños, pepper jack, fiery chili mayo.", img: "https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=800&q=80" },
+      { id: 5, name: "Crispy Chicken", cat: "Chicken", price: 9.75, badge: "Crunch", icon: "🍗", custom: true, desc: "Buttermilk fried fillet, tangy slaw, dill pickles.", img: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80" },
+      { id: 6, name: "Nashville Hot Bird", cat: "Chicken", price: 11.5, badge: "Hot", icon: "🔥", custom: true, desc: "Cayenne butter glaze, honey drizzle, cool ranch.", img: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=80" },
+      { id: 7, name: "Maple Bacon Crunch", cat: "Chicken", price: 12.0, badge: "Sweet & Savory", icon: "🥓", custom: true, desc: "Crispy chicken, smoked beef bacon, maple mustard.", img: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=800&q=80" },
+      { id: 8, name: "Parmesan Herb Chicken", cat: "Chicken", price: 10.9, badge: "New", icon: "🧀", custom: true, desc: "Golden chicken breast, garlic aioli, shaved parmesan.", img: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=800&q=80" },
+      { id: 9, name: "Truffle Burger", cat: "Specialty", price: 11.5, badge: "Luxury", icon: "🍄", custom: true, desc: "Roasted mushrooms, Swiss Gruyère, black truffle mayo.", img: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=800&q=80" },
+      { id: 10, name: "Wagyu Gold Melt", cat: "Specialty", price: 14.5, badge: "VIP", icon: "👑", custom: true, desc: "Caramelized shallots, aged cheddar, roasted garlic aioli.", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" },
+      { id: 11, name: "Smoked Brie & Fig", cat: "Specialty", price: 13.25, badge: "Gourmet", icon: "✨", custom: true, desc: "Melted brie, fig jam, arugula, toasted brioche.", img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80" },
+      { id: 12, name: "Black Garlic Stack", cat: "Specialty", price: 12.9, badge: "Umami", icon: "🖤", custom: true, desc: "Fermented black garlic glaze, double cheddar, pickles.", img: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80" },
+      { id: 13, name: "Truffle Fries", cat: "Sides & Drinks", price: 4.9, badge: "Popular", icon: "🍟", custom: false, desc: "Crispy skin-on fries with parmesan and herbs.", img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80" },
+      { id: 14, name: "Loaded Chili Fries", cat: "Sides & Drinks", price: 6.75, badge: "Cheesy", icon: "🧀", custom: false, desc: "Fries topped with beef chili, cheddar sauce, chives.", img: "https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=800&q=80" },
+      { id: 15, name: "Crispy Onion Rings", cat: "Sides & Drinks", price: 5.25, badge: "Crunch", icon: "⭕", custom: false, desc: "Beer-battered rings with smoky dipping sauce.", img: "https://images.unsplash.com/photo-1639024471283-03518883512d?auto=format&fit=crop&w=800&q=80" },
+      { id: 16, name: "Loaded Chicken Bites", cat: "Sides & Drinks", price: 6.5, badge: "Shareable", icon: "🍗", custom: false, desc: "Crispy tenders glazed in honey chipotle.", img: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=80" },
+      { id: 17, name: "Velvet Milkshake", cat: "Sides & Drinks", price: 5.75, badge: "Cold", icon: "🥤", custom: false, desc: "Thick hand-spun vanilla bean or dark cocoa shake.", img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=80" },
+      { id: 18, name: "Citrus Mint Cooler", cat: "Sides & Drinks", price: 4.25, badge: "Fresh", icon: "🍋", custom: false, desc: "Sparkling lemon, fresh mint, crushed ice.", img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80" }
     ];
 
-    const DEFAULT_ORDERS = [
-      {
-        id: "ORD-1042",
-        customer: { name: "Mohamed Khaled", phone: "+90 555 010 2030", address: "Bahçelievler, Istanbul" },
-        orderType: "delivery",
-        paymentMethod: "Card (Demo)",
-        promoCode: "STUDENT10",
-        items: [{ name: "Double BBQ Smash (Custom)", qty: 1 }],
-        pricing: { grandTotal: 15.65 },
-        status: "Out for Delivery"
-      }
-    ];
+    let filterCat = "All";
+    let searchTerm = "";
+    let orderFilter = "All";
+    let baseItem = MENU[0];
+    let promoRate = 0;
+    let promoCode = "";
 
-    let activeFilter = "All";
-    let activeOrderFilter = "All";
-    let selectedBase = MENU_ITEMS[0];
     let cart = [];
-    let orders = DEFAULT_ORDERS.slice();
-    let appliedPromoRate = 0;
-    let appliedPromoCode = "";
+    let orders = [
+      { id: "ORD-3011", name: "Mohamed Khaled", type: "delivery", pay: "Card (Demo)", promo: "STUDENT10", items: "Double BBQ Smash ×1, Truffle Fries ×1", total: 17.85, status: "Preparing" },
+      { id: "ORD-3012", name: "Noor Hassan", type: "pickup", pay: "Cash on Delivery", promo: "", items: "Crispy Chicken ×2", total: 21.06, status: "Confirmed" }
+    ];
 
-    try { cart = JSON.parse(localStorage.getItem("gb_cart_v6") || "[]"); } catch {}
+    try { cart = JSON.parse(localStorage.getItem("gb_cart_v7") || "[]"); } catch {}
     try {
-      const savedOrders = JSON.parse(localStorage.getItem("gb_orders_v6") || "null");
-      if (Array.isArray(savedOrders) && savedOrders.length) orders = savedOrders;
+      const saved = JSON.parse(localStorage.getItem("gb_orders_v7") || "null");
+      if (Array.isArray(saved) && saved.length) orders = saved;
     } catch {}
 
-    const money = (n) => "$" + Number(n || 0).toFixed(2);
-    const toast = (msg) => {
+    const fmt = (n) => "$" + Number(n || 0).toFixed(2);
+    const notify = (msg) => {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      clearTimeout(window._t);
-      window._t = setTimeout(() => el.classList.remove("show"), 2400);
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
     };
 
-    function populateBaseSelect() {
-      const bases = MENU_ITEMS.filter(i => i.customizable);
+    function populateBases() {
       const sel = document.getElementById("baseSelect");
-      sel.innerHTML = bases.map(b => `<option value="${b.id}">${b.name} (${money(b.price)})</option>`).join("");
-      sel.value = selectedBase.id;
+      const bases = MENU.filter(i => i.custom);
+      sel.innerHTML = bases.map(b => `<option value="${b.id}">${b.name} (${fmt(b.price)})</option>`).join("");
+      sel.value = baseItem.id;
     }
 
     function renderMenu() {
-      const list = activeFilter === "All" ? MENU_ITEMS : MENU_ITEMS.filter(i => i.category === activeFilter);
-      document.getElementById("menuGrid").innerHTML = list.map(item => `
-        <article class="menu-card">
-          <div class="card-img-wrap">
-            <div class="card-fallback">${item.icon}</div>
-            <img src="${item.img}" alt="${item.name}" onload="this.style.opacity=1" onerror="this.remove()" style="opacity:0;transition:opacity .25s">
-          </div>
-          <div class="card-body">
-            <div>
-              <span class="card-tag">${item.category}</span>
-              <h3>${item.name}</h3>
-              <p>${item.desc}</p>
+      const q = searchTerm.trim().toLowerCase();
+      const list = MENU.filter(i => {
+        const catOk = filterCat === "All" || i.cat === filterCat;
+        const qOk = !q || i.name.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+      document.getElementById("menuGrid").innerHTML = list.length
+        ? list.map((item, idx) => `
+          <article class="menu-card" style="animation-delay:${Math.min(idx * 35, 280)}ms">
+            <div class="img-wrap">
+              <div class="fallback-emoji">${item.icon}</div>
+              <span class="badge-hot">${item.badge}</span>
+              <img src="${item.img}" alt="${item.name}" loading="lazy" onload="this.style.opacity=1" onerror="this.remove()" style="opacity:0">
             </div>
-            <div class="card-footer">
-              <span class="price-tag">${money(item.price)}</span>
-              <div class="card-actions">
-                ${item.customizable ? `<button class="btn btn-secondary btn-sm" type="button" onclick="loadCustom(${item.id})">Customize</button>` : ""}
-                <button class="btn btn-primary btn-sm" type="button" onclick="quickAdd(${item.id})">+ Add</button>
+            <div class="card-body">
+              <div>
+                <span class="card-cat">${item.cat}</span>
+                <h3>${item.name}</h3>
+                <p>${item.desc}</p>
+              </div>
+              <div class="card-foot">
+                <span class="price">${fmt(item.price)}</span>
+                <div class="actions">
+                  ${item.custom ? `<button class="btn btn-secondary btn-sm" type="button" onclick="pickBase(${item.id})">Customize</button>` : ""}
+                  <button class="btn btn-primary btn-sm" type="button" onclick="addStd(${item.id})">+ Add</button>
+                </div>
               </div>
             </div>
+          </article>
+        `).join("")
+        : `<p style="color:var(--muted);">No matching items found.</p>`;
+    }
+
+    function addonCost(id) {
+      const s = document.getElementById(id);
+      return parseFloat(s.options[s.selectedIndex].dataset.price || "0");
+    }
+    function customTotal() {
+      return baseItem.price + addonCost("bunSelect") + addonCost("pattySelect") + addonCost("cheeseSelect") + addonCost("sauceSelect");
+    }
+    function syncBuilder() {
+      document.getElementById("baseSelect").value = baseItem.id;
+      document.getElementById("builderHeading").textContent = `Base: ${baseItem.name} (${fmt(baseItem.price)})`;
+      document.getElementById("builderTitle").textContent = baseItem.name;
+      document.getElementById("builderImg").src = baseItem.img;
+      document.getElementById("sumBase").textContent = baseItem.name;
+      document.getElementById("sumBun").textContent = bunSelect.value;
+      document.getElementById("sumPatty").textContent = pattySelect.value;
+      document.getElementById("sumCheese").textContent = cheeseSelect.value;
+      document.getElementById("sumSauce").textContent = sauceSelect.value;
+      document.getElementById("builderPrice").textContent = fmt(customTotal());
+    }
+    function pickBase(id) {
+      const found = MENU.find(i => i.id === id && i.custom);
+      if (!found) return;
+      baseItem = found;
+      syncBuilder();
+      document.getElementById("builder").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function pushCart(entry) {
+      const hit = cart.find(i => i.key === entry.key);
+      if (hit) hit.qty += 1;
+      else cart.push({ ...entry, qty: 1 });
+      try { localStorage.setItem("gb_cart_v7", JSON.stringify(cart)); } catch {}
+      renderCart();
+      notify(`Added ${entry.name}`);
+    }
+    function addStd(id) {
+      const item = MENU.find(i => i.id === id);
+      if (item) pushCart({ key: `std-${item.id}`, name: item.name, price: item.price, opts: item.cat });
+    }
+    function stepQty(key, d) {
+      const hit = cart.find(i => i.key === key);
+      if (!hit) return;
+      hit.qty += d;
+      if (hit.qty <= 0) cart = cart.filter(i => i.key !== key);
+      try { localStorage.setItem("gb_cart_v7", JSON.stringify(cart)); } catch {}
+      renderCart();
+    }
+
+    function calcCheckout() {
+      const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const del = cart.length === 0 ? 0 : (document.getElementById("oType").value === "delivery" ? 2.5 : 0);
+      const disc = sub * promoRate;
+      const tax = Math.max(0, sub - disc) * TAX;
+      const final = Math.max(0, sub - disc) + tax + del;
+      return { sub, disc, tax, del, final };
+    }
+
+    function renderCart() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const tax = sub * TAX;
+      const total = sub + tax;
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("navTotal").textContent = fmt(total);
+      document.getElementById("cartSub").textContent = fmt(sub);
+      document.getElementById("cartTax").textContent = fmt(tax);
+      document.getElementById("cartTotal").textContent = fmt(total);
+      document.getElementById("cartBody").innerHTML = cart.length
+        ? cart.map(i => `
+          <div class="cart-item">
+            <div style="display:flex; justify-content:space-between; font-weight:700;"><span>${i.name}</span><span>${fmt(i.price * i.qty)}</span></div>
+            <div style="font-size:0.78rem; color:var(--muted);">${i.opts}</div>
+            <div class="qty-row">
+              <button class="qty-btn" type="button" onclick="stepQty('${i.key}', -1)">-</button>
+              <strong>${i.qty}</strong>
+              <button class="qty-btn" type="button" onclick="stepQty('${i.key}', 1)">+</button>
+              <button class="rm-btn" type="button" onclick="stepQty('${i.key}', -999)">Remove</button>
+            </div>
+          </div>
+        `).join("")
+        : `<p style="text-align:center; color:var(--muted); padding:32px;">Cart is empty.</p>`;
+      syncCheckout();
+    }
+
+    function syncCheckout() {
+      const c = calcCheckout();
+      document.getElementById("mSub").textContent = fmt(c.sub);
+      document.getElementById("mDisc").textContent = `-${fmt(c.disc)}`;
+      document.getElementById("mTax").textContent = fmt(c.tax);
+      document.getElementById("mDel").textContent = fmt(c.del);
+      document.getElementById("mFinal").textContent = fmt(c.final);
+    }
+
+    function renderOrders() {
+      document.getElementById("ordersCount").textContent = orders.length;
+      const list = orderFilter === "All" ? orders : orders.filter(o => o.type === orderFilter);
+      document.getElementById("ordersGrid").innerHTML = list.map(o => `
+        <article class="order-card">
+          <div class="order-head">
+            <strong>${o.id}</strong>
+            <select class="status-select" onchange="setStatus('${o.id}', this.value)">
+              ${STATUSES.map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`).join("")}
+            </select>
+          </div>
+          <div style="font-size:0.9rem;">${o.name} • ${o.type === "delivery" ? "Delivery" : "Pickup"}</div>
+          <div style="font-size:0.82rem; color:var(--muted);">${o.items}</div>
+          <div style="display:flex; justify-content:space-between; padding-top:8px; border-top:1px solid var(--border); font-size:0.82rem;">
+            <span style="color:var(--muted);">${o.promo ? `Promo: ${o.promo}` : o.pay}</span>
+            <strong style="color:var(--gold);">${fmt(o.total)}</strong>
           </div>
         </article>
       `).join("");
     }
 
-    function getAddon(id) {
-      const sel = document.getElementById(id);
-      return parseFloat(sel.options[sel.selectedIndex].dataset.price || "0");
-    }
-    function calcCustomPrice() {
-      return selectedBase.price + getAddon("bunSelect") + getAddon("pattySelect") + getAddon("cheeseSelect") + getAddon("sauceSelect");
-    }
-    function updateCustomizer() {
-      document.getElementById("baseSelect").value = selectedBase.id;
-      document.getElementById("customBaseTitle").textContent = `Base: ${selectedBase.name} (${money(selectedBase.price)})`;
-      document.getElementById("previewTitle").textContent = selectedBase.name;
-      document.getElementById("customPreviewImg").src = selectedBase.img;
-      document.getElementById("sumBurger").textContent = selectedBase.name;
-      document.getElementById("sumBun").textContent = bunSelect.value;
-      document.getElementById("sumPatty").textContent = pattySelect.value;
-      document.getElementById("sumCheese").textContent = cheeseSelect.value;
-      document.getElementById("sumSauce").textContent = sauceSelect.value;
-      document.getElementById("customTotalPrice").textContent = money(calcCustomPrice());
-    }
-    function loadCustom(id) {
-      const found = MENU_ITEMS.find(i => i.id === id && i.customizable);
-      if (!found) return;
-      selectedBase = found;
-      updateCustomizer();
-      document.getElementById("customizer").scrollIntoView({ behavior: "smooth" });
-    }
-    function addToCart(entry) {
-      const existing = cart.find(i => i.key === entry.key);
-      if (existing) existing.qty += 1;
-      else cart.push({ ...entry, qty: 1 });
-      try { localStorage.setItem("gb_cart_v6", JSON.stringify(cart)); } catch {}
-      renderCart();
-      toast(`Added ${entry.name}`);
-    }
-    function quickAdd(id) {
-      const b = MENU_ITEMS.find(i => i.id === id);
-      if (!b) return;
-      addToCart({ key: `std-${b.id}`, name: b.name, price: b.price, optionsText: "Standard Recipe" });
-    }
-    function changeQty(key, delta) {
-      const item = cart.find(i => i.key === key);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) cart = cart.filter(i => i.key !== key);
-      try { localStorage.setItem("gb_cart_v6", JSON.stringify(cart)); } catch {}
-      renderCart();
-    }
-    function getTotals() {
-      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const orderType = document.getElementById("orderType").value;
-      const deliveryFee = cart.length === 0 ? 0 : (orderType === "delivery" ? 2.5 : 0);
-      const discount = subtotal * appliedPromoRate;
-      const taxable = Math.max(0, subtotal - discount);
-      const tax = taxable * TAX_RATE;
-      const finalTotal = taxable + tax + deliveryFee;
-      return { subtotal, discount, tax, deliveryFee, finalTotal };
-    }
-    function renderCart() {
-      const count = cart.reduce((s, i) => s + i.qty, 0);
-      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const tax = subtotal * TAX_RATE;
-      const total = subtotal + tax;
-      document.getElementById("cartCountBadge").textContent = count;
-      document.getElementById("navTotalText").textContent = money(total);
-      document.getElementById("cartSubtotal").textContent = money(subtotal);
-      document.getElementById("cartTax").textContent = money(tax);
-      document.getElementById("cartGrandTotal").textContent = money(total);
-      const box = document.getElementById("cartItemsContainer");
-      box.innerHTML = !cart.length
-        ? `<p style="text-align:center; color:var(--text-muted); padding:32px;">Your cart is empty.</p>`
-        : cart.map(item => `
-          <div class="cart-row">
-            <div class="cart-row-top"><span>${item.name}</span><span>${money(item.price * item.qty)}</span></div>
-            <div class="cart-row-opts">${item.optionsText}</div>
-            <div class="qty-bar">
-              <button class="qty-btn" type="button" onclick="changeQty('${item.key}', -1)">-</button>
-              <strong>${item.qty}</strong>
-              <button class="qty-btn" type="button" onclick="changeQty('${item.key}', 1)">+</button>
-              <button class="remove-btn" type="button" onclick="changeQty('${item.key}', -999)">Remove</button>
-            </div>
-          </div>
-        `).join("");
-      updateCheckoutSummary();
-    }
-    function updateCheckoutSummary() {
-      const t = getTotals();
-      document.getElementById("chkSubtotal").textContent = money(t.subtotal);
-      document.getElementById("chkDiscount").textContent = `-${money(t.discount)}`;
-      document.getElementById("chkTax").textContent = money(t.tax);
-      document.getElementById("chkDelivery").textContent = money(t.deliveryFee);
-      document.getElementById("chkFinalTotal").textContent = money(t.finalTotal);
-    }
-    function renderOrdersSection() {
-      document.getElementById("ordersCountBadge").textContent = orders.length;
-      const list = activeOrderFilter === "All" ? orders : orders.filter(o => o.orderType === activeOrderFilter);
-      document.getElementById("ordersGrid").innerHTML = list.map(o => {
-        const itemsSummary = (o.items || []).map(i => `${i.name} ×${i.qty}`).join(", ") || "Custom Order";
-        return `
-          <article class="order-card">
-            <div class="order-top"><strong>${o.id}</strong><span class="status-badge">${o.status || "Confirmed"}</span></div>
-            <div style="font-size:0.9rem;">${o.customer?.name || "Guest"} • ${o.orderType === "delivery" ? "Delivery" : "Pickup"}</div>
-            <div style="font-size:0.82rem; color:var(--text-muted);">${itemsSummary}</div>
-            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:6px; border-top:1px solid var(--border);">
-              <span style="font-size:0.78rem; color:var(--text-muted);">${o.promoCode ? `Promo: ${o.promoCode}` : (o.paymentMethod || "Local")}</span>
-              <strong style="color:var(--accent);">${money(o.pricing?.grandTotal)}</strong>
-            </div>
-          </article>
-        `;
-      }).join("");
+    function setStatus(id, st) {
+      const o = orders.find(x => x.id === id);
+      if (!o) return;
+      o.status = st;
+      try { localStorage.setItem("gb_orders_v7", JSON.stringify(orders)); } catch {}
+      notify(`${id} → ${st}`);
     }
 
     document.getElementById("filterBar").addEventListener("click", (e) => {
-      const btn = e.target.closest(".filter-btn");
-      if (!btn) return;
-      activeFilter = btn.dataset.filter;
-      document.querySelectorAll("#filterBar .filter-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+      const b = e.target.closest(".filter-btn");
+      if (!b) return;
+      filterCat = b.dataset.filter;
+      document.querySelectorAll("#filterBar .filter-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      renderMenu();
+    });
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchTerm = e.target.value;
       renderMenu();
     });
     document.getElementById("orderFilterBar").addEventListener("click", (e) => {
-      const btn = e.target.closest(".filter-btn");
-      if (!btn) return;
-      activeOrderFilter = btn.dataset.orderFilter;
-      document.querySelectorAll("#orderFilterBar .filter-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderOrdersSection();
+      const b = e.target.closest(".filter-btn");
+      if (!b) return;
+      orderFilter = b.dataset.type;
+      document.querySelectorAll("#orderFilterBar .filter-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      renderOrders();
     });
     document.getElementById("baseSelect").addEventListener("change", (e) => {
-      const found = MENU_ITEMS.find(i => i.id === Number(e.target.value));
-      if (found) { selectedBase = found; updateCustomizer(); }
+      const found = MENU.find(i => i.id === Number(e.target.value));
+      if (found) { baseItem = found; syncBuilder(); }
     });
     ["bunSelect", "pattySelect", "cheeseSelect", "sauceSelect"].forEach(id => {
-      document.getElementById(id).addEventListener("change", updateCustomizer);
+      document.getElementById(id).addEventListener("change", syncBuilder);
     });
-    document.getElementById("addCustomizedBtn").addEventListener("click", () => {
-      const bun = bunSelect.value, patty = pattySelect.value, cheese = cheeseSelect.value, sauce = sauceSelect.value;
-      addToCart({ key: `custom-${selectedBase.id}-${bun}-${patty}-${cheese}-${sauce}`, name: `${selectedBase.name} (Custom)`, price: calcCustomPrice(), optionsText: `${bun} • ${patty} • ${cheese} • ${sauce}` });
-      toggleDrawer(true);
+    document.getElementById("addCustomBtn").addEventListener("click", () => {
+      const opts = `${bunSelect.value} • ${pattySelect.value} • ${cheeseSelect.value} • ${sauceSelect.value}`;
+      pushCart({ key: `cus-${baseItem.id}-${opts}`, name: `${baseItem.name} (Custom)`, price: customTotal(), opts });
+      setDrawer(true);
     });
 
-    function toggleDrawer(open) {
+    function setDrawer(open) {
       document.getElementById("cartDrawer").classList.toggle("open", open);
-      document.getElementById("drawerBackdrop").classList.toggle("open", open);
+      document.getElementById("backdrop").classList.toggle("open", open);
     }
-    document.getElementById("openCartBtn").onclick = () => toggleDrawer(true);
-    document.getElementById("closeCartBtn").onclick = () => toggleDrawer(false);
-    document.getElementById("drawerBackdrop").onclick = () => toggleDrawer(false);
+    document.getElementById("openCartBtn").onclick = () => setDrawer(true);
+    document.getElementById("closeCartBtn").onclick = () => setDrawer(false);
+    document.getElementById("backdrop").onclick = () => setDrawer(false);
 
     function openCheckout() {
-      if (!cart.length) quickAdd(1);
-      toggleDrawer(false);
-      updateCheckoutSummary();
+      if (!cart.length) addStd(1);
+      setDrawer(false);
+      syncCheckout();
       document.getElementById("checkoutModal").classList.add("open");
     }
-    document.getElementById("openCheckoutBtn").onclick = openCheckout;
-    document.getElementById("openCheckoutFromSectionBtn").onclick = openCheckout;
-    document.getElementById("closeCheckoutBtn").onclick = () => document.getElementById("checkoutModal").classList.remove("open");
+    document.getElementById("goCheckoutBtn").onclick = openCheckout;
+    document.getElementById("newOrderBtn").onclick = openCheckout;
+    document.getElementById("closeModalBtn").onclick = () => document.getElementById("checkoutModal").classList.remove("open");
 
-    document.getElementById("orderType").addEventListener("change", (e) => {
-      const isDelivery = e.target.value === "delivery";
-      document.getElementById("addressField").style.display = isDelivery ? "block" : "none";
-      document.getElementById("custAddress").required = isDelivery;
-      updateCheckoutSummary();
+    document.getElementById("oType").addEventListener("change", (e) => {
+      const isDel = e.target.value === "delivery";
+      document.getElementById("addrField").style.display = isDel ? "block" : "none";
+      document.getElementById("cAddr").required = isDel;
+      syncCheckout();
     });
     document.getElementById("applyPromoBtn").addEventListener("click", () => {
-      const code = document.getElementById("promoInput").value.trim().toUpperCase();
+      const code = document.getElementById("promoCode").value.trim().toUpperCase();
       const msg = document.getElementById("promoMsg");
-      if (PROMO_MAP[code]) {
-        appliedPromoRate = PROMO_MAP[code];
-        appliedPromoCode = code;
-        msg.textContent = `Applied ${code} (${Math.round(appliedPromoRate * 100)}% off)`;
+      if (PROMOS[code]) {
+        promoRate = PROMOS[code]; promoCode = code;
+        msg.textContent = `Applied ${code} (${Math.round(promoRate * 100)}% off)`;
       } else {
-        appliedPromoRate = 0;
-        appliedPromoCode = "";
-        msg.textContent = "Invalid promo code. Try STUDENT10 or BURGER15.";
+        promoRate = 0; promoCode = "";
+        msg.textContent = "Try STUDENT10 or BURGER15.";
       }
-      updateCheckoutSummary();
+      syncCheckout();
     });
     document.getElementById("checkoutForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      if (!cart.length) return toast("Cart is empty");
-      const t = getTotals();
-      const orderType = document.getElementById("orderType").value;
-      const savedOrder = {
-        id: "ORD-" + Date.now().toString().slice(-5),
-        customer: {
-          name: document.getElementById("custName").value,
-          phone: document.getElementById("custPhone").value,
-          address: orderType === "delivery" ? document.getElementById("custAddress").value : "Pickup at Branch",
-          notes: document.getElementById("custNotes").value
-        },
-        orderType,
-        paymentMethod: document.getElementById("paymentMethod").value,
-        promoCode: appliedPromoCode || null,
-        items: cart.slice(),
-        pricing: { grandTotal: t.finalTotal },
-        status: "Confirmed (Local)"
+      const c = calcCheckout();
+      const type = document.getElementById("oType").value;
+      const order = {
+        id: "ORD-" + Math.floor(3100 + Math.random() * 6899),
+        name: document.getElementById("cName").value,
+        type,
+        pay: document.getElementById("payMethod").value,
+        promo: promoCode,
+        items: cart.map(i => `${i.name} ×${i.qty}`).join(", "),
+        total: c.final,
+        status: "Confirmed"
       };
-      orders.unshift(savedOrder);
-      try { localStorage.setItem("gb_orders_v6", JSON.stringify(orders)); } catch {}
-      renderOrdersSection();
-      cart = [];
-      appliedPromoRate = 0;
-      appliedPromoCode = "";
-      document.getElementById("promoMsg").textContent = "";
-      try { localStorage.setItem("gb_cart_v6", JSON.stringify(cart)); } catch {}
-      renderCart();
+      orders.unshift(order);
+      try { localStorage.setItem("gb_orders_v7", JSON.stringify(orders)); } catch {}
+      cart = []; promoRate = 0; promoCode = "";
+      try { localStorage.setItem("gb_cart_v7", JSON.stringify(cart)); } catch {}
+      renderCart(); renderOrders();
       document.getElementById("checkoutModal").classList.remove("open");
       document.getElementById("online-orders").scrollIntoView({ behavior: "smooth" });
-      toast(`Order ${savedOrder.id} confirmed!`);
+      notify(`Order ${order.id} placed!`);
     });
-    document.getElementById("quickDemoOrderBtn").addEventListener("click", () => {
-      const isDelivery = orders.length % 2 === 0;
+    document.getElementById("demoOrderBtn").addEventListener("click", () => {
       const demo = {
-        id: "ORD-" + Math.floor(2000 + Math.random() * 7999),
-        customer: { name: "Demo Guest", phone: "+90 555 222 1100", address: "Istanbul" },
-        orderType: isDelivery ? "delivery" : "pickup",
-        paymentMethod: "Card (Demo)",
-        promoCode: "STUDENT10",
-        items: [{ name: "Truffle Burger (Custom)", qty: 1 }, { name: "Truffle Fries", qty: 1 }],
-        pricing: { grandTotal: 19.45 },
+        id: "ORD-" + Math.floor(4000 + Math.random() * 5999),
+        name: "Demo Guest",
+        type: orders.length % 2 === 0 ? "delivery" : "pickup",
+        pay: "Card (Demo)",
+        promo: "BURGER15",
+        items: "Wagyu Gold Melt ×1, Velvet Milkshake ×1",
+        total: 19.65,
         status: "Preparing"
       };
       orders.unshift(demo);
-      try { localStorage.setItem("gb_orders_v6", JSON.stringify(orders)); } catch {}
-      renderOrdersSection();
-      toast(`Created ${demo.id}`);
+      try { localStorage.setItem("gb_orders_v7", JSON.stringify(orders)); } catch {}
+      renderOrders();
+      notify(`Added ${demo.id}`);
     });
 
-    try { populateBaseSelect(); } catch {}
-    try { renderMenu(); } catch {}
-    try { updateCustomizer(); } catch {}
-    try { renderCart(); } catch {}
-    try { renderOrdersSection(); } catch {}
+    window.addEventListener("scroll", () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+      document.getElementById("scrollBar").style.width = `${pct}%`;
+    });
+
+    populateBases(); renderMenu(); syncBuilder(); renderCart(); renderOrders();
   </script>
 </body>
 </html>
