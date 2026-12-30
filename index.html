@@ -15,7 +15,6 @@
       --text-main: #f7f7fa;
       --text-muted: #a8a8b8;
       --accent: #f59e0b;
-      --accent-hover: #d97706;
       --accent-soft: rgba(245, 158, 11, 0.14);
       --border: rgba(255, 255, 255, 0.1);
       --ok: #34d399;
@@ -39,7 +38,7 @@
     .navbar {
       position: sticky; top: 0; z-index: 900;
       backdrop-filter: blur(16px);
-      background: rgba(12, 12, 16, 0.86);
+      background: rgba(12, 12, 16, 0.88);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
@@ -51,7 +50,6 @@
       width: 44px; height: 44px; border-radius: 14px;
       background: linear-gradient(135deg, var(--accent), #ea580c);
       display: grid; place-items: center; font-size: 1.35rem;
-      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.25);
     }
     .brand-title { font-size: 1.28rem; font-weight: 800; }
     .brand-sub { display: block; font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
@@ -73,9 +71,7 @@
       text-decoration: none; border: none; cursor: pointer; transition: all 0.2s ease;
     }
     .btn-primary { background: linear-gradient(135deg, var(--accent), #ea580c); color: #111; font-weight: 700; }
-    .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
     .btn-secondary { background: var(--bg-elevated); color: var(--text-main); border: 1px solid var(--border); }
-    .btn-secondary:hover { border-color: rgba(245, 158, 11, 0.45); }
     .btn-sm { padding: 8px 12px; font-size: 0.82rem; border-radius: 10px; }
 
     .cart-trigger {
@@ -85,20 +81,20 @@
     }
     .cart-pill { background: #111; color: var(--accent); padding: 2px 8px; border-radius: 999px; font-size: 0.76rem; }
 
-    .hero { padding: 56px 24px 44px; border-bottom: 1px solid var(--border); }
+    .hero { padding: 52px 24px 40px; border-bottom: 1px solid var(--border); }
     .hero-inner { max-width: 1220px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; }
-    .hero h1 { font-size: clamp(2.2rem, 4.2vw, 3.35rem); line-height: 1.1; margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: 1.1; margin-bottom: 12px; }
     .hero h1 span { color: var(--accent); }
-    .hero p { color: var(--text-muted); margin-bottom: 22px; max-width: 58ch; }
+    .hero p { color: var(--text-muted); margin-bottom: 20px; }
     .hero-gallery { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 12px; }
-    .hero-photo { border-radius: 18px; overflow: hidden; border: 1px solid var(--border); background: var(--bg-card); position: relative; }
-    .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 240px; }
+    .hero-photo { border-radius: 18px; overflow: hidden; border: 1px solid var(--border); background: var(--bg-card); }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 230px; }
     .hero-stack { display: grid; gap: 12px; }
-    .hero-stack .hero-photo img { min-height: 114px; }
+    .hero-stack .hero-photo img { min-height: 110px; }
 
-    .section { max-width: 1220px; margin: 0 auto; padding: 56px 24px; }
+    .section { max-width: 1220px; margin: 0 auto; padding: 52px 24px; }
     .section-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
-    .section-header h2 { font-size: clamp(1.65rem, 3vw, 2.3rem); }
+    .section-header h2 { font-size: clamp(1.65rem, 3vw, 2.25rem); }
     .section-header p { color: var(--text-muted); }
 
     .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -112,66 +108,50 @@
     .menu-card {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
       overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
-      transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .menu-card:hover { transform: translateY(-3px); border-color: rgba(245, 158, 11, 0.35); }
-    .card-img-wrap { height: 196px; background: var(--bg-elevated); overflow: hidden; }
-    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-img-wrap { height: 200px; background: linear-gradient(135deg, #242432, #15151c); position: relative; overflow: hidden; }
+    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; position: relative; z-index: 2; }
+    .card-fallback {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      font-size: 3rem; z-index: 1; background: radial-gradient(circle at center, rgba(245,158,11,0.18), transparent 70%);
+    }
     .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
     .card-tag { font-size: 0.74rem; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; font-weight: 700; display: inline-block; margin-bottom: 8px; }
     .menu-card p { color: var(--text-muted); font-size: 0.88rem; margin: 6px 0 14px; }
     .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); }
-    .price-tag { font-size: 1.18rem; font-weight: 800; color: var(--accent); }
+    .price-tag { font-size: 1.15rem; font-weight: 800; color: var(--accent); }
     .card-actions { display: flex; gap: 8px; }
 
-    /* Upgraded Customizer */
     .customizer-box {
       background: linear-gradient(145deg, rgba(28, 28, 38, 0.96), rgba(18, 18, 25, 0.98));
-      border: 1px solid rgba(245, 158, 11, 0.24);
-      border-radius: 24px;
-      padding: 28px;
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 28px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(245, 158, 11, 0.28); border-radius: 24px; padding: 28px;
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px;
     }
     .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
     .field label { display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
     .field select, .field input {
       width: 100%; padding: 12px 14px; border-radius: 13px; border: 1px solid var(--border);
-      background: var(--bg-elevated); color: var(--text-main); font-size: 0.9rem; outline: none;
+      background: var(--bg-elevated); color: var(--text-main); font-size: 0.9rem;
     }
-    .field select:focus, .field input:focus { border-color: var(--accent); }
     .summary-panel {
       background: var(--bg-elevated); border: 1px solid var(--border);
       border-radius: 20px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
     }
     .preview-banner {
       display: flex; align-items: center; gap: 14px;
-      background: rgba(12, 12, 16, 0.55); border: 1px solid var(--border);
-      border-radius: 14px; padding: 10px;
+      background: rgba(12, 12, 16, 0.55); border: 1px solid var(--border); border-radius: 14px; padding: 10px;
     }
     .preview-banner img { width: 74px; height: 62px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
     .summary-item, .calc-line { display: flex; justify-content: space-between; padding: 6px 0; font-size: 0.88rem; }
-    .summary-total, .calc-line.total { font-weight: 800; font-size: 1.18rem; color: var(--accent); border-top: 1px solid var(--border); margin-top: 8px; padding-top: 12px; }
+    .summary-total, .calc-line.total { font-weight: 800; font-size: 1.15rem; color: var(--accent); border-top: 1px solid var(--border); margin-top: 8px; padding-top: 12px; }
 
-    /* Dedicated Online Orders Section */
-    .orders-panel {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 22px; padding: 24px;
-    }
+    .orders-panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: 22px; padding: 24px; }
     .orders-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
     .orders-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .order-card {
-      background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
-      display: flex; flex-direction: column; gap: 8px;
-    }
-    .order-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .status-badge {
-      font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-      background: rgba(52, 211, 153, 0.14); color: var(--ok); border: 1px solid rgba(52, 211, 153, 0.35);
-    }
+    .order-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .order-top { display: flex; justify-content: space-between; align-items: center; }
+    .status-badge { font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(52, 211, 153, 0.14); color: var(--ok); border: 1px solid rgba(52, 211, 153, 0.35); }
 
-    /* Drawer & Modals */
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 1050; display: none; }
     .drawer-backdrop.open { display: block; }
     .cart-drawer {
@@ -191,10 +171,7 @@
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 1200; display: none; place-items: center; padding: 16px; }
     .modal-backdrop.open { display: grid; }
-    .modal-card {
-      width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 24px;
-    }
+    .modal-card { width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 24px; }
     .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
     .full { grid-column: 1 / -1; }
     .promo-row { display: flex; gap: 8px; margin: 10px 0; }
@@ -223,16 +200,14 @@
           <span class="brand-sub">Craft Kitchen & Online Orders</span>
         </div>
       </a>
-
       <nav class="nav-links">
         <a href="#menu">Menu</a>
         <a href="#customizer">Builder</a>
         <a href="#online-orders">Online Orders</a>
       </nav>
-
       <div class="nav-actions">
         <span id="apiStatusBadge" class="api-pill">API: Local Mode</span>
-        <a href="#online-orders" class="btn btn-secondary btn-sm">My Orders (<span id="ordersCountBadge">0</span>)</a>
+        <a href="#online-orders" class="btn btn-secondary btn-sm">My Orders (<span id="ordersCountBadge">1</span>)</a>
         <button id="openCartBtn" class="cart-trigger" type="button">
           <span>Cart</span>
           <span id="cartCountBadge" class="cart-pill">0</span>
@@ -247,21 +222,20 @@
       <div>
         <span class="card-tag">Freshly Smashed to Order</span>
         <h1>Gourmet Burgers, <span>Built Your Way</span></h1>
-        <p>Explore Beef, Chicken, Specialty, and Sides & Drinks. Customize every layer with live pricing, apply promo codes, and track all your online orders in one place.</p>
+        <p>Explore Beef, Chicken, Specialty, and Sides & Drinks. Customize every layer with live pricing, apply promo codes, and track all your online orders.</p>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <a href="#menu" class="btn btn-primary">Explore Menu</a>
           <a href="#customizer" class="btn btn-secondary">Customize Burger</a>
           <a href="#online-orders" class="btn btn-secondary">Track Online Orders</a>
         </div>
       </div>
-
       <div class="hero-gallery">
         <div class="hero-photo">
           <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80" alt="Signature Smash Burger">
         </div>
         <div class="hero-stack">
           <div class="hero-photo">
-            <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=700&q=80" alt="Double Burger and Fries">
+            <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=700&q=80" alt="Double Burger">
           </div>
           <div class="hero-photo">
             <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=700&q=80" alt="Crispy Chicken Burger">
@@ -296,7 +270,6 @@
           <p>Select your base, bun, patty, cheese, and sauce with live total calculation.</p>
         </div>
       </div>
-
       <div class="customizer-box">
         <div>
           <h3 id="customBaseTitle">Base: Classic Smash ($8.50)</h3>
@@ -340,7 +313,6 @@
             </div>
           </div>
         </div>
-
         <div class="summary-panel">
           <div>
             <div class="preview-banner">
@@ -377,7 +349,6 @@
           <button id="openCheckoutFromSectionBtn" class="btn btn-primary btn-sm" type="button">New Online Order</button>
         </div>
       </div>
-
       <div class="orders-panel">
         <div class="orders-toolbar">
           <div class="filter-bar" id="orderFilterBar">
@@ -417,14 +388,8 @@
       </div>
       <form id="checkoutForm">
         <div class="modal-grid">
-          <div class="field">
-            <label for="custName">Full Name *</label>
-            <input id="custName" required placeholder="Mohamed Khaled" />
-          </div>
-          <div class="field">
-            <label for="custPhone">Phone Number *</label>
-            <input id="custPhone" required placeholder="+90 555 000 0000" />
-          </div>
+          <div class="field"><label for="custName">Full Name *</label><input id="custName" required placeholder="Mohamed Khaled" /></div>
+          <div class="field"><label for="custPhone">Phone Number *</label><input id="custPhone" required placeholder="+90 555 000 0000" /></div>
           <div class="field">
             <label for="orderType">Order Type</label>
             <select id="orderType">
@@ -439,14 +404,8 @@
               <option value="Card (Demo)">Card (Demo)</option>
             </select>
           </div>
-          <div class="field full" id="addressField">
-            <label for="custAddress">Delivery Address *</label>
-            <input id="custAddress" required placeholder="Street, Building, Floor, Apartment" />
-          </div>
-          <div class="field full">
-            <label for="custNotes">Notes (Optional)</label>
-            <input id="custNotes" placeholder="Extra napkins, no onions..." />
-          </div>
+          <div class="field full" id="addressField"><label for="custAddress">Delivery Address *</label><input id="custAddress" required placeholder="Street, Building, Floor, Apartment" /></div>
+          <div class="field full"><label for="custNotes">Notes (Optional)</label><input id="custNotes" placeholder="Extra napkins, no onions..." /></div>
         </div>
         <div class="promo-row">
           <input id="promoInput" style="flex:1; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:var(--bg-elevated); color:var(--text-main);" placeholder="Promo code (STUDENT10 / BURGER15)" />
@@ -473,58 +432,18 @@
     const PROMO_MAP = { STUDENT10: 0.10, BURGER15: 0.15 };
 
     const MENU_ITEMS = [
-      {
-        id: 1, name: "Classic Smash", category: "Beef", price: 8.5, customizable: true,
-        desc: "Crisp-edged seared beef patty with house sauce and pickles.",
-        img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: 2, name: "Truffle Burger", category: "Specialty", price: 11.5, customizable: true,
-        desc: "Sautéed mushrooms, melted Swiss, and black truffle mayo.",
-        img: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: 3, name: "Crispy Chicken", category: "Chicken", price: 9.75, customizable: true,
-        desc: "Golden buttermilk fried chicken breast with slaw and pickles.",
-        img: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: 4, name: "Double BBQ Smash", category: "Beef", price: 12.25, customizable: true,
-        desc: "Two seared beef patties layered with smoky chipotle BBQ sauce.",
-        img: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: 5, name: "Smoky Chipotle Crunch", category: "Chicken", price: 10.5, customizable: true,
-        desc: "Crunchy chicken fillet with zesty chipotle sauce and cheddar.",
-        img: "https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: 6, name: "Wagyu Melt", category: "Specialty", price: 14.0, customizable: true,
-        desc: "Caramelized onions, aged cheddar, and roasted garlic aioli.",
-        img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: 7, name: "Truffle Fries", category: "Sides & Drinks", price: 4.9, customizable: false,
-        desc: "Crispy skin-on fries tossed with parmesan and herb oil.",
-        img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: 8, name: "Classic Milkshake", category: "Sides & Drinks", price: 5.5, customizable: false,
-        desc: "Thick hand-spun vanilla bean or chocolate shake.",
-        img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: 9, name: "Spicy Loaded Bites", category: "Sides & Drinks", price: 6.25, customizable: false,
-        desc: "Crispy chicken bites glazed with honey chipotle.",
-        img: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=80"
-      }
+      { id: 1, name: "Classic Smash", category: "Beef", price: 8.5, icon: "🍔", customizable: true, desc: "Crisp-edged seared beef patty with house sauce and pickles.", img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80" },
+      { id: 2, name: "Truffle Burger", category: "Specialty", price: 11.5, icon: "🍄", customizable: true, desc: "Sautéed mushrooms, melted Swiss, and black truffle mayo.", img: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=800&q=80" },
+      { id: 3, name: "Crispy Chicken", category: "Chicken", price: 9.75, icon: "🍗", customizable: true, desc: "Golden buttermilk fried chicken breast with slaw and pickles.", img: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80" },
+      { id: 4, name: "Double BBQ Smash", category: "Beef", price: 12.25, icon: "🔥", customizable: true, desc: "Two seared beef patties layered with smoky chipotle BBQ sauce.", img: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80" },
+      { id: 5, name: "Smoky Chipotle Crunch", category: "Chicken", price: 10.5, icon: "🌶️", customizable: true, desc: "Crunchy chicken fillet with zesty chipotle sauce and cheddar.", img: "https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=800&q=80" },
+      { id: 6, name: "Wagyu Melt", category: "Specialty", price: 14.0, icon: "🥩", customizable: true, desc: "Caramelized onions, aged cheddar, and roasted garlic aioli.", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" },
+      { id: 7, name: "Truffle Fries", category: "Sides & Drinks", price: 4.9, icon: "🍟", customizable: false, desc: "Crispy skin-on fries tossed with parmesan and herb oil.", img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80" },
+      { id: 8, name: "Classic Milkshake", category: "Sides & Drinks", price: 5.5, icon: "🥤", customizable: false, desc: "Thick hand-spun vanilla bean or chocolate shake.", img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=80" },
+      { id: 9, name: "Spicy Loaded Bites", category: "Sides & Drinks", price: 6.25, icon: "🍗", customizable: false, desc: "Crispy chicken bites glazed with honey chipotle.", img: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=80" }
     ];
 
-    let activeFilter = "All";
-    let activeOrderFilter = "All";
-    let selectedBase = MENU_ITEMS[0];
-    let cart = JSON.parse(localStorage.getItem("gb_cart_v5")) || [];
-    let orders = JSON.parse(localStorage.getItem("gb_orders_v5")) || [
+    const DEFAULT_ORDERS = [
       {
         id: "ORD-1042",
         customer: { name: "Mohamed Khaled", phone: "+90 555 010 2030", address: "Bahçelievler, Istanbul" },
@@ -533,14 +452,25 @@
         promoCode: "STUDENT10",
         items: [{ name: "Double BBQ Smash (Custom)", qty: 1 }],
         pricing: { grandTotal: 15.65 },
-        status: "Out for Delivery",
-        createdAt: "Today"
+        status: "Out for Delivery"
       }
     ];
+
+    let activeFilter = "All";
+    let activeOrderFilter = "All";
+    let selectedBase = MENU_ITEMS[0];
+    let cart = [];
+    let orders = DEFAULT_ORDERS.slice();
     let appliedPromoRate = 0;
     let appliedPromoCode = "";
 
-    const money = (n) => `$${Number(n || 0).toFixed(2)}`;
+    try { cart = JSON.parse(localStorage.getItem("gb_cart_v6") || "[]"); } catch {}
+    try {
+      const savedOrders = JSON.parse(localStorage.getItem("gb_orders_v6") || "null");
+      if (Array.isArray(savedOrders) && savedOrders.length) orders = savedOrders;
+    } catch {}
+
+    const money = (n) => "$" + Number(n || 0).toFixed(2);
     const toast = (msg) => {
       const el = document.getElementById("toast");
       el.textContent = msg;
@@ -561,7 +491,8 @@
       document.getElementById("menuGrid").innerHTML = list.map(item => `
         <article class="menu-card">
           <div class="card-img-wrap">
-            <img src="${item.img}" alt="${item.name}" loading="lazy" onerror="this.parentElement.innerHTML='<div style=\\'height:100%;display:grid;place-items:center;font-size:3rem;\\'>🍔</div>'">
+            <div class="card-fallback">${item.icon}</div>
+            <img src="${item.img}" alt="${item.name}" onload="this.style.opacity=1" onerror="this.remove()" style="opacity:0;transition:opacity .25s">
           </div>
           <div class="card-body">
             <div>
@@ -611,7 +542,7 @@
       const existing = cart.find(i => i.key === entry.key);
       if (existing) existing.qty += 1;
       else cart.push({ ...entry, qty: 1 });
-      localStorage.setItem("gb_cart_v5", JSON.stringify(cart));
+      try { localStorage.setItem("gb_cart_v6", JSON.stringify(cart)); } catch {}
       renderCart();
       toast(`Added ${entry.name}`);
     }
@@ -625,7 +556,7 @@
       if (!item) return;
       item.qty += delta;
       if (item.qty <= 0) cart = cart.filter(i => i.key !== key);
-      localStorage.setItem("gb_cart_v5", JSON.stringify(cart));
+      try { localStorage.setItem("gb_cart_v6", JSON.stringify(cart)); } catch {}
       renderCart();
     }
     function getTotals() {
@@ -673,30 +604,23 @@
       document.getElementById("chkDelivery").textContent = money(t.deliveryFee);
       document.getElementById("chkFinalTotal").textContent = money(t.finalTotal);
     }
-
     function renderOrdersSection() {
       document.getElementById("ordersCountBadge").textContent = orders.length;
       const list = activeOrderFilter === "All" ? orders : orders.filter(o => o.orderType === activeOrderFilter);
-      const grid = document.getElementById("ordersGrid");
-      grid.innerHTML = list.length
-        ? list.map(o => {
-            const itemsSummary = (o.items || []).map(i => `${i.name} ×${i.qty}`).join(", ") || "Custom Order";
-            return `
-              <article class="order-card">
-                <div class="order-top">
-                  <strong>${o.id}</strong>
-                  <span class="status-badge">${o.status || "Confirmed"}</span>
-                </div>
-                <div style="font-size:0.9rem; color:var(--text-main);">${o.customer?.name || "Guest"} • ${o.orderType === "delivery" ? "Delivery" : "Pickup"}</div>
-                <div style="font-size:0.82rem; color:var(--text-muted);">${itemsSummary}</div>
-                <div style="display:flex; justify-content:space-between; align-items:center; padding-top:6px; border-top:1px solid var(--border);">
-                  <span style="font-size:0.78rem; color:var(--text-muted);">${o.promoCode ? `Promo: ${o.promoCode}` : (o.paymentMethod || "Local")}</span>
-                  <strong style="color:var(--accent);">${money(o.pricing?.grandTotal)}</strong>
-                </div>
-              </article>
-            `;
-          }).join("")
-        : `<p style="color:var(--text-muted);">No orders in this filter yet.</p>`;
+      document.getElementById("ordersGrid").innerHTML = list.map(o => {
+        const itemsSummary = (o.items || []).map(i => `${i.name} ×${i.qty}`).join(", ") || "Custom Order";
+        return `
+          <article class="order-card">
+            <div class="order-top"><strong>${o.id}</strong><span class="status-badge">${o.status || "Confirmed"}</span></div>
+            <div style="font-size:0.9rem;">${o.customer?.name || "Guest"} • ${o.orderType === "delivery" ? "Delivery" : "Pickup"}</div>
+            <div style="font-size:0.82rem; color:var(--text-muted);">${itemsSummary}</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:6px; border-top:1px solid var(--border);">
+              <span style="font-size:0.78rem; color:var(--text-muted);">${o.promoCode ? `Promo: ${o.promoCode}` : (o.paymentMethod || "Local")}</span>
+              <strong style="color:var(--accent);">${money(o.pricing?.grandTotal)}</strong>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
     document.getElementById("filterBar").addEventListener("click", (e) => {
@@ -707,7 +631,6 @@
       btn.classList.add("active");
       renderMenu();
     });
-
     document.getElementById("orderFilterBar").addEventListener("click", (e) => {
       const btn = e.target.closest(".filter-btn");
       if (!btn) return;
@@ -716,10 +639,113 @@
       btn.classList.add("active");
       renderOrdersSection();
     });
-
     document.getElementById("baseSelect").addEventListener("change", (e) => {
       const found = MENU_ITEMS.find(i => i.id === Number(e.target.value));
       if (found) { selectedBase = found; updateCustomizer(); }
     });
     ["bunSelect", "pattySelect", "cheeseSelect", "sauceSelect"].forEach(id => {
-      document
+      document.getElementById(id).addEventListener("change", updateCustomizer);
+    });
+    document.getElementById("addCustomizedBtn").addEventListener("click", () => {
+      const bun = bunSelect.value, patty = pattySelect.value, cheese = cheeseSelect.value, sauce = sauceSelect.value;
+      addToCart({ key: `custom-${selectedBase.id}-${bun}-${patty}-${cheese}-${sauce}`, name: `${selectedBase.name} (Custom)`, price: calcCustomPrice(), optionsText: `${bun} • ${patty} • ${cheese} • ${sauce}` });
+      toggleDrawer(true);
+    });
+
+    function toggleDrawer(open) {
+      document.getElementById("cartDrawer").classList.toggle("open", open);
+      document.getElementById("drawerBackdrop").classList.toggle("open", open);
+    }
+    document.getElementById("openCartBtn").onclick = () => toggleDrawer(true);
+    document.getElementById("closeCartBtn").onclick = () => toggleDrawer(false);
+    document.getElementById("drawerBackdrop").onclick = () => toggleDrawer(false);
+
+    function openCheckout() {
+      if (!cart.length) quickAdd(1);
+      toggleDrawer(false);
+      updateCheckoutSummary();
+      document.getElementById("checkoutModal").classList.add("open");
+    }
+    document.getElementById("openCheckoutBtn").onclick = openCheckout;
+    document.getElementById("openCheckoutFromSectionBtn").onclick = openCheckout;
+    document.getElementById("closeCheckoutBtn").onclick = () => document.getElementById("checkoutModal").classList.remove("open");
+
+    document.getElementById("orderType").addEventListener("change", (e) => {
+      const isDelivery = e.target.value === "delivery";
+      document.getElementById("addressField").style.display = isDelivery ? "block" : "none";
+      document.getElementById("custAddress").required = isDelivery;
+      updateCheckoutSummary();
+    });
+    document.getElementById("applyPromoBtn").addEventListener("click", () => {
+      const code = document.getElementById("promoInput").value.trim().toUpperCase();
+      const msg = document.getElementById("promoMsg");
+      if (PROMO_MAP[code]) {
+        appliedPromoRate = PROMO_MAP[code];
+        appliedPromoCode = code;
+        msg.textContent = `Applied ${code} (${Math.round(appliedPromoRate * 100)}% off)`;
+      } else {
+        appliedPromoRate = 0;
+        appliedPromoCode = "";
+        msg.textContent = "Invalid promo code. Try STUDENT10 or BURGER15.";
+      }
+      updateCheckoutSummary();
+    });
+    document.getElementById("checkoutForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!cart.length) return toast("Cart is empty");
+      const t = getTotals();
+      const orderType = document.getElementById("orderType").value;
+      const savedOrder = {
+        id: "ORD-" + Date.now().toString().slice(-5),
+        customer: {
+          name: document.getElementById("custName").value,
+          phone: document.getElementById("custPhone").value,
+          address: orderType === "delivery" ? document.getElementById("custAddress").value : "Pickup at Branch",
+          notes: document.getElementById("custNotes").value
+        },
+        orderType,
+        paymentMethod: document.getElementById("paymentMethod").value,
+        promoCode: appliedPromoCode || null,
+        items: cart.slice(),
+        pricing: { grandTotal: t.finalTotal },
+        status: "Confirmed (Local)"
+      };
+      orders.unshift(savedOrder);
+      try { localStorage.setItem("gb_orders_v6", JSON.stringify(orders)); } catch {}
+      renderOrdersSection();
+      cart = [];
+      appliedPromoRate = 0;
+      appliedPromoCode = "";
+      document.getElementById("promoMsg").textContent = "";
+      try { localStorage.setItem("gb_cart_v6", JSON.stringify(cart)); } catch {}
+      renderCart();
+      document.getElementById("checkoutModal").classList.remove("open");
+      document.getElementById("online-orders").scrollIntoView({ behavior: "smooth" });
+      toast(`Order ${savedOrder.id} confirmed!`);
+    });
+    document.getElementById("quickDemoOrderBtn").addEventListener("click", () => {
+      const isDelivery = orders.length % 2 === 0;
+      const demo = {
+        id: "ORD-" + Math.floor(2000 + Math.random() * 7999),
+        customer: { name: "Demo Guest", phone: "+90 555 222 1100", address: "Istanbul" },
+        orderType: isDelivery ? "delivery" : "pickup",
+        paymentMethod: "Card (Demo)",
+        promoCode: "STUDENT10",
+        items: [{ name: "Truffle Burger (Custom)", qty: 1 }, { name: "Truffle Fries", qty: 1 }],
+        pricing: { grandTotal: 19.45 },
+        status: "Preparing"
+      };
+      orders.unshift(demo);
+      try { localStorage.setItem("gb_orders_v6", JSON.stringify(orders)); } catch {}
+      renderOrdersSection();
+      toast(`Created ${demo.id}`);
+    });
+
+    try { populateBaseSelect(); } catch {}
+    try { renderMenu(); } catch {}
+    try { updateCustomizer(); } catch {}
+    try { renderCart(); } catch {}
+    try { renderOrdersSection(); } catch {}
+  </script>
+</body>
+</html>
